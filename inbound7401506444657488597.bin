@@ -1,0 +1,35 @@
+import random
+
+def game():
+    choices = ['rock', 'paper', 'scissors']
+    computer = random.choice(choices)
+    player = input("Enter rock, paper, or scissors: ").lower()
+
+    if player not in choices:
+        print("Invalid input! Try again.")
+        return game()
+
+    print(f"\nYou chose {player}, computer chose {computer}.\n")
+
+    if player == computer:
+        print(f"Both players selected {player}. It's a tie!")
+    elif player == "rock":
+        if computer == "scissors":
+            print("Rock smashes scissors! You win!")
+        else:
+            print("Paper covers rock! You lose.")
+    elif player == "paper":
+        if computer == "rock":
+            print("Paper covers rock! You win!")
+        else:
+            print("Scissors cuts paper! You lose.")
+    elif player == "scissors":
+        if computer == "paper":
+            print("Scissors cuts paper! You win!")
+        else:
+            print("Rock smashes scissors! You lose.")
+
+play_again = 'y'
+while play_again.lower() == 'y':
+    game()
+    play_again = input("Play again? (y/n): ")
